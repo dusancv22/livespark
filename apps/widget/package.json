@@ -1,0 +1,59 @@
+{
+  "name": "widget",
+  "version": "1.0.0",
+  "description": "LiveSpark customer-facing chat widget",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4005",
+    "build": "vite build",
+    "build:analyze": "vite build && npm run analyze",
+    "preview": "vite preview",
+    "test:unit": "vitest run src/__tests__",
+    "test:unit:watch": "vitest watch src/__tests__",
+    "test:coverage": "vitest run src/__tests__ --coverage",
+    "test:bundle-size": "npm run build && vitest run src/__tests__/bundle-size.test.ts",
+    "test:bundle-size:watch": "vitest watch src/__tests__/bundle-size.test.ts",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --ext ts,tsx --fix",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist",
+    "analyze": "open dist/stats.html || start dist/stats.html || xdg-open dist/stats.html",
+    "analyze:widget": "npm run build && npm run analyze",
+    "size-check": "npm run build && node -e \"const fs=require('fs');const zlib=require('zlib');const path='dist/widget.js';const size=zlib.gzipSync(fs.readFileSync(path)).length;console.log('Widget size: '+(size/1024).toFixed(2)+'KB');process.exit(size>51200?1:0);\"",
+    "size-report": "npm run build && node ../../scripts/bundle-size-report.js",
+    "pre-commit": "npm run test:bundle-size"
+  },
+  "dependencies": {
+    "@supabase/postgrest-js": "1.19.4",
+    "@supabase/supabase-js": "^2.38.4",
+    "preact": "^10.19.3"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.8.1",
+    "@testing-library/jest-dom": "^6.1.5",
+    "@testing-library/preact": "^3.2.3",
+    "@testing-library/user-event": "^14.5.1",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "autoprefixer": "^10.4.16",
+    "dompurify": "^3.0.6",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "jsdom": "^23.0.1",
+    "postcss": "^8.4.32",
+    "rimraf": "^5.0.5",
+    "rollup-plugin-visualizer": "^5.12.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vite-plugin-compression": "^0.5.1",
+    "vite-plugin-pwa": "^0.17.4",
+    "vitest": "^1.1.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

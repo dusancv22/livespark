@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveSpark Widget Test</title>
+</head>
+<body>
+    <h1>Test Page for LiveSpark Widget</h1>
+    <p>The chat widget should appear in the bottom-right corner.</p>
+    
+    <!-- LiveSpark Widget Script with test configuration -->
+    <script 
+        src="./dist/widget.js"
+        data-website-id="test-12345678-1234-1234-1234-123456789abc"
+        data-position="bottom-right"
+        data-theme="light"
+        data-primary-color="#3B82F6">
+    </script>
+    
+    <script>
+        // Debug the widget loading
+        window.addEventListener('load', () => {
+            console.log('🔍 Page loaded, checking LiveSpark...');
+            console.log('LiveSpark object:', window.LiveSpark);
+            
+            if (window.LiveSpark) {
+                console.log('📱 LiveSpark available, version:', window.LiveSpark.version);
+            } else {
+                console.error('❌ LiveSpark not found on window');
+            }
+            
+            // Check if container exists
+            const container = document.getElementById('livespark-widget-container');
+            if (container) {
+                console.log('📦 Widget container found:', container);
+                console.log('Container content:', container.innerHTML);
+                console.log('Container styles:', container.style.cssText);
+            } else {
+                console.error('❌ Widget container not found');
+            }
+        });
+    </script>
+</body>
+</html>

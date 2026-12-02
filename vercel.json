@@ -1,0 +1,111 @@
+{
+  "version": 2,
+  "name": "livespark-dashboard",
+  "builds": [
+    {
+      "src": "apps/dashboard/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/apps/dashboard/dist/$1"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api).*)",
+      "destination": "/apps/dashboard/dist/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "env": {
+    "VITE_ENVIRONMENT": "@livespark_environment",
+    "VITE_SUPABASE_URL": "@livespark_supabase_url",
+    "VITE_SUPABASE_ANON_KEY": "@livespark_supabase_anon_key",
+    "VITE_SENTRY_DSN": "@livespark_sentry_dsn"
+  },
+  "build": {
+    "env": {
+      "VITE_ENVIRONMENT": "@livespark_environment",
+      "VITE_SUPABASE_URL": "@livespark_supabase_url",
+      "VITE_SUPABASE_ANON_KEY": "@livespark_supabase_anon_key"
+    }
+  },
+  "functions": {
+    "apps/dashboard/dist/**": {
+      "maxDuration": 10
+    }
+  },
+  "regions": [
+    "iad1",
+    "sfo1"
+  ],
+  "github": {
+    "enabled": false
+  }
+}

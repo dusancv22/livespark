@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  LiveSpark architecture diagram (source for docs/images/architecture-light.png and -dark.png).
+  Render both PNGs from the repo root with:  node docs/diagrams/render.cjs
+  Open with ?theme=dark for the dark variant. Icons: Lucide (https://lucide.dev), ISC license.
+
+  Layout grid (CSS px, 800 wide): columns A (Postgres) 32-228, B (Realtime) 364-524, C (Auth) 572-768.
+  Connectors run straight: column A at x=180, column B at x=395, column C at x=670.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LiveSpark architecture</title>
+<style>
+  :root {
+    --bg: #f8fafc; --panel: rgba(37, 99, 235, 0.055); --panel-border: rgba(37, 99, 235, 0.16);
+    --card: #ffffff; --card-border: #e2e8f0; --shadow: 0 6px 18px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.06);
+    --text: #0f172a; --muted: #64748b; --label: #1d4ed8;
+    --accent: #2563eb; --chip: rgba(37, 99, 235, 0.11);
+    --pill: #ffffff; --pill-border: rgba(37, 99, 235, 0.30); --pill-text: #1e3a8a;
+    --dashed: #94a3b8; --dashed-text: #475569;
+  }
+  body.dark {
+    --bg: #0b1220; --panel: rgba(96, 165, 250, 0.07); --panel-border: rgba(96, 165, 250, 0.20);
+    --card: #111a2e; --card-border: #22304a; --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --text: #e5e7eb; --muted: #94a3b8; --label: #93c5fd;
+    --accent: #60a5fa; --chip: rgba(96, 165, 250, 0.16);
+    --pill: #0f1a30; --pill-border: rgba(96, 165, 250, 0.42); --pill-text: #dbeafe;
+    --dashed: #64748b; --dashed-text: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 800px; height: 632px; background: var(--bg); position: relative; overflow: hidden;
+         font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  .panel { position: absolute; left: 16px; width: 768px; height: 128px; border-radius: 22px;
+           background: var(--panel); border: 1px solid var(--panel-border); }
+  .panel span { position: absolute; left: 20px; top: 14px; font-size: 14px; font-weight: 700;
+                letter-spacing: 0.09em; color: var(--label); }
+
+  .card { position: absolute; height: 68px; border-radius: 15px; background: var(--card);
+          border: 1px solid var(--card-border); box-shadow: var(--shadow);
+          display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .chip { flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--chip); display: grid; place-items: center; }
+  .chip svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2;
+              stroke-linecap: round; stroke-linejoin: round; }
+  .card b { display: block; font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.25; white-space: nowrap; }
+  .card small { display: block; font-size: 14px; color: var(--muted); line-height: 1.3; margin-top: 2px; white-space: nowrap; }
+
+  svg.wires { position: absolute; inset: 0; width: 800px; height: 632px; }
+
+  /* Connector labels: fixed height, text trimmed to cap height and baseline so it sits optically centred */
+  .pill { position: absolute; transform: translate(-50%, -50%); height: 30px; display: inline-flex; align-items: center; gap: 8px;
+          padding: 0 12px 0 4px; border-radius: 999px; background: var(--pill); border: 1px solid var(--pill-border);
+          font-size: 14px; font-weight: 600; color: var(--pill-text); white-space: nowrap; }
+  .pill span, .note { text-box: trim-both cap alphabetic; }
+  .pill i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--bg);
+            font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .pill i span { display: block; }
+  .pill.plain, .pill.muted { padding-left: 12px; }
+  .pill.muted { border-style: dashed; border-color: var(--dashed); color: var(--dashed-text); }
+  .note { position: absolute; transform: translateX(-50%); font-size: 14px; color: var(--dashed-text); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <!-- Group panels -->
+  <div class="panel" style="top: 24px"><span>YOUR WEBSITE</span></div>
+  <div class="panel" style="top: 252px"><span>SUPABASE</span></div>
+  <div class="panel" style="top: 480px"><span>YOUR TEAM</span></div>
+
+  <!-- Connectors (under the cards and labels). Each starts with a dot 6 px from its source and stops 6 px before its target. -->
+  <svg class="wires" viewBox="0 0 800 632">
+    <defs>
+      <marker id="head" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+        <path d="M2 1.8 L10.5 6 L2 10.2 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round"/>
+      </marker>
+      <marker id="head-muted" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+        <path d="M2 1.8 L10.5 6 L2 10.2 Z" fill="var(--dashed)" stroke="var(--dashed)" stroke-width="1.4" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round">
+      <path d="M180 142 V 285.5" marker-end="url(#head)"/>   <!-- 1 widget -> Postgres -->
+      <path d="M234 330 H 353.5" marker-end="url(#head)"/>   <!-- 2 Postgres -> Realtime -->
+      <path d="M395 370 V 513.5" marker-end="url(#head)"/>   <!-- 3 Realtime -> dashboard -->
+      <path d="M180 518 V 374.5" marker-end="url(#head)"/>   <!-- 4 dashboard -> Postgres -->
+      <path d="M395 290 V 146.5" marker-end="url(#head)"/>   <!-- 5 Realtime -> widget -->
+      <path d="M670 518 V 374.5" marker-end="url(#head)"/>   <!-- agent sign-in: dashboard -> Auth -->
+    </g>
+    <g fill="var(--accent)">
+      <circle cx="180" cy="142" r="3.5"/><circle cx="234" cy="330" r="3.5"/><circle cx="395" cy="370" r="3.5"/>
+      <circle cx="180" cy="518" r="3.5"/><circle cx="395" cy="290" r="3.5"/><circle cx="670" cy="518" r="3.5"/>
+    </g>
+    <!-- WordPress plugin -> widget (dashed and muted: not wired up yet) -->
+    <path d="M554 102 H 434.5" fill="none" stroke="var(--dashed)" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#head-muted)"/>
+    <circle cx="554" cy="102" r="3.5" fill="var(--dashed)"/>
+  </svg>
+
+  <!-- Nodes -->
+  <div class="card" style="left: 32px; top: 68px; width: 392px">
+    <div class="chip"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
+    <div><b>Chat widget</b><small>Preact · on your site</small></div>
+  </div>
+  <div class="card" style="left: 560px; top: 68px; width: 208px">
+    <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></div>
+    <div><b>WordPress plugin</b><small>Settings, loader</small></div>
+  </div>
+
+  <div class="card" style="left: 32px; top: 296px; width: 196px">
+    <div class="chip"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
+    <div><b>Postgres</b><small>Row-level security</small></div>
+  </div>
+  <div class="card" style="left: 364px; top: 296px; width: 160px">
+    <div class="chip"><svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div>
+    <div><b>Realtime</b><small>Live updates</small></div>
+  </div>
+  <div class="card" style="left: 572px; top: 296px; width: 196px">
+    <div class="chip"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <div><b>Auth</b><small>Agents + visitors</small></div>
+  </div>
+
+  <div class="card" style="left: 32px; top: 524px; width: 736px">
+    <div class="chip"><svg viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+    <div><b>Agent dashboard</b><small>React · conversations and replies</small></div>
+  </div>
+
+  <!-- Connector labels -->
+  <div class="pill" style="left: 180px; top: 202px"><i><span>1</span></i><span>sessions and messages</span></div>
+  <div class="pill" style="left: 395px; top: 202px"><i><span>5</span></i><span>new messages</span></div>
+  <div class="pill" style="left: 296px; top: 330px"><i><span>2</span></i><span>changes</span></div>
+  <div class="pill" style="left: 180px; top: 430px"><i><span>4</span></i><span>replies</span></div>
+  <div class="pill" style="left: 395px; top: 430px"><i><span>3</span></i><span>new messages</span></div>
+  <div class="pill plain" style="left: 670px; top: 430px"><span>agent sign-in</span></div>
+  <div class="pill muted" style="left: 492px; top: 102px"><span>adds widget</span></div>
+  <div class="note" style="left: 492px; top: 124px">not wired up yet</div>
+
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.body.classList.add('dark');
+  </script>
+</body>
+</html>

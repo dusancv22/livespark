@@ -1,0 +1,157 @@
+{
+  "version": 2,
+  "name": "livespark-widget",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/widget.js",
+      "dest": "/dist/widget.js",
+      "headers": {
+        "Cache-Control": "public, max-age=86400, s-maxage=86400",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization",
+        "Content-Type": "application/javascript"
+      }
+    },
+    {
+      "src": "/widget.css",
+      "dest": "/dist/widget.css",
+      "headers": {
+        "Cache-Control": "public, max-age=86400, s-maxage=86400",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "text/css"
+      }
+    },
+    {
+      "src": "/health",
+      "dest": "/api/health.js"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/dist/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization, X-Requested-With"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
+    },
+    {
+      "source": "/widget.js",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=604800, immutable"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/widget.css",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/css; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=604800, immutable"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/widget.js",
+      "permanent": false
+    }
+  ],
+  "env": {
+    "VITE_ENVIRONMENT": "@livespark_widget_environment",
+    "VITE_WIDGET_CDN_URL": "@livespark_widget_cdn_url",
+    "VITE_SUPABASE_URL": "@livespark_supabase_url",
+    "VITE_SUPABASE_ANON_KEY": "@livespark_supabase_anon_key"
+  },
+  "build": {
+    "env": {
+      "NODE_ENV": "production",
+      "VITE_ENVIRONMENT": "@livespark_widget_environment",
+      "VITE_WIDGET_CDN_URL": "@livespark_widget_cdn_url",
+      "VITE_SUPABASE_URL": "@livespark_supabase_url",
+      "VITE_SUPABASE_ANON_KEY": "@livespark_supabase_anon_key"
+    }
+  },
+  "functions": {
+    "api/**": {
+      "maxDuration": 5
+    }
+  },
+  "regions": [
+    "iad1",
+    "sfo1",
+    "lhr1",
+    "fra1",
+    "hnd1"
+  ],
+  "github": {
+    "enabled": false
+  }
+}

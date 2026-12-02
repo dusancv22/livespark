@@ -1,0 +1,27 @@
+{
+  "name": "widget-test",
+  "version": "1.0.0",
+  "description": "LiveSpark customer-facing chat widget",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3001",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "preact": "^10.19.3",
+    "zustand": "^4.4.7",
+    "dompurify": "^3.0.7"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.8.1",
+    "@types/dompurify": "^3.0.5",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "rollup-plugin-visualizer": "^5.12.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vite-plugin-compression": "^0.5.1"
+  }
+}

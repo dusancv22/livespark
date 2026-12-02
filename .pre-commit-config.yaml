@@ -1,0 +1,71 @@
+# Pre-commit hooks configuration for LiveSpark
+repos:
+  # Local hooks for bundle size checking
+  - repo: local
+    hooks:
+      - id: widget-bundle-size-check
+        name: Widget Bundle Size Check
+        entry: scripts/pre-commit-bundle-check.sh
+        language: script
+        files: ^apps/widget/
+        pass_filenames: false
+        stages: [commit]
+        verbose: true
+
+  # TypeScript type checking
+  - repo: local
+    hooks:
+      - id: typescript-check
+        name: TypeScript Check
+        entry: pnpm typecheck
+        language: system
+        files: \.(ts|tsx)$
+        pass_filenames: false
+
+  # ESLint for code quality
+  - repo: local
+    hooks:
+      - id: eslint-widget
+        name: ESLint Widget
+        entry: pnpm --filter widget lint
+        language: system
+        files: ^apps/widget/.*\.(ts|tsx)$
+        pass_filenames: false
+
+      - id: eslint-dashboard
+        name: ESLint Dashboard
+        entry: pnpm --filter dashboard lint
+        language: system
+        files: ^apps/dashboard/.*\.(ts|tsx)$
+        pass_filenames: false
+
+  # Run unit tests for changed components
+  - repo: local
+    hooks:
+      - id: test-widget-unit
+        name: Widget Unit Tests
+        entry: pnpm --filter widget test:unit
+        language: system
+        files: ^apps/widget/src/.*\.(ts|tsx)$
+        pass_filenames: false
+
+  # Prevent large files from being committed
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: check-added-large-files
+        args: ['--maxkb=500'] # 500KB limit for any single file
+      - id: check-json
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        exclude: \.(md|txt)$
+
+  # Security checks
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: package-lock.json|pnpm-lock.yaml

@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2025-08-12T21:15:09.154Z",
+    "commit": "local",
+    "branch": "local",
+    "files": [
+      {
+        "name": "chunk.DTGJ7e6R.js",
+        "rawSize": 2420,
+        "gzipSize": 955,
+        "brotliSize": 819
+      },
+      {
+        "name": "index.html",
+        "rawSize": 1269,
+        "gzipSize": 668,
+        "brotliSize": 453
+      },
+      {
+        "name": "stats.html",
+        "rawSize": 171848,
+        "gzipSize": 44013,
+        "brotliSize": 37942
+      },
+      {
+        "name": "widget.css",
+        "rawSize": 21207,
+        "gzipSize": 4722,
+        "brotliSize": 4047
+      },
+      {
+        "name": "widget.js",
+        "rawSize": 46653,
+        "gzipSize": 16044,
+        "brotliSize": 14346
+      }
+    ],
+    "totalGzipSize": 66402,
+    "totalRawSize": 243397
+  },
+  {
+    "timestamp": "2025-08-12T21:15:23.738Z",
+    "commit": "local",
+    "branch": "local",
+    "files": [
+      {
+        "name": "chunk.DTGJ7e6R.js",
+        "rawSize": 2420,
+        "gzipSize": 955,
+        "brotliSize": 819
+      },
+      {
+        "name": "index.html",
+        "rawSize": 1269,
+        "gzipSize": 668,
+        "brotliSize": 453
+      },
+      {
+        "name": "widget.css",
+        "rawSize": 21207,
+        "gzipSize": 4722,
+        "brotliSize": 4047
+      },
+      {
+        "name": "widget.js",
+        "rawSize": 46653,
+        "gzipSize": 16044,
+        "brotliSize": 14346
+      }
+    ],
+    "totalGzipSize": 22389,
+    "totalRawSize": 71549
+  }
+]

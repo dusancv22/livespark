@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Uses the pnpm version pinned in package.json ("packageManager")
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The widget must stay under its 50 KB gzipped JavaScript budget. The build only needs
+      # placeholder Supabase settings; the long placeholder key keeps the measured size realistic.
+      - name: Build widget (50 KB JavaScript budget)
+        run: |
+          export VITE_SUPABASE_ANON_KEY="$(printf 'ci-placeholder-anon-key-%.0s' $(seq 1 8))"
+          pnpm build:widget
+        env:
+          VITE_SUPABASE_URL: http://127.0.0.1:54321
+
+      # Runs after the build so the bundle-size tests check the fresh output
+      - name: Unit tests
+        run: pnpm test

@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties for theming */
+:root {
+  --livespark-primary: #3B82F6;
+  --livespark-primary-hover: #2563EB;
+  --livespark-background: #FFFFFF;
+  --livespark-surface: #F9FAFB;
+  --livespark-text: #111827;
+  --livespark-text-secondary: #6B7280;
+  --livespark-border: #E5E7EB;
+  --livespark-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --livespark-success: #10B981;
+  --livespark-warning: #F59E0B;
+  --livespark-error: #EF4444;
+}
+
+/* Dark theme variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --livespark-background: #1F2937;
+    --livespark-surface: #374151;
+    --livespark-text: #F9FAFB;
+    --livespark-text-secondary: #D1D5DB;
+    --livespark-border: #4B5563;
+    --livespark-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Widget container isolation */
+#livespark-widget-container {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Widget positioning */
+.livespark-position-bottom-right #livespark-widget-container {
+  bottom: 20px !important;
+  right: 20px !important;
+}
+
+.livespark-position-bottom-left #livespark-widget-container {
+  bottom: 20px !important;
+  left: 20px !important;
+}
+
+.livespark-position-top-right #livespark-widget-container {
+  top: 20px !important;
+  right: 20px !important;
+}
+
+.livespark-position-top-left #livespark-widget-container {
+  top: 20px !important;
+  left: 20px !important;
+}
+
+/* Widget component base styles */
+.livespark-widget {
+  all: initial;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--livespark-text) !important;
+  pointer-events: auto !important;
+}
+
+.livespark-widget *,
+.livespark-widget *::before,
+.livespark-widget *::after {
+  box-sizing: inherit !important;
+}
+
+/* Reset form controls so host-page rules such as `button { ... }` don't leak into the widget.
+   In the base layer and wrapped in :where(), this has the specificity of one class and comes
+   before Tailwind's utilities, so the widget's own classes (bg-blue-500, px-4, border, ...)
+   still apply. The old !important version hid the Start Chat button and input borders. */
+@layer base {
+  .livespark-widget :where(button, input, textarea, select) {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+    padding: 0;
+    /* Width 0 but style solid, like Tailwind's own reset, so the `border` class can show one */
+    border-width: 0;
+    border-style: solid;
+    background: none;
+    outline: none;
+  }
+}
+
+/* Custom animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bounceGentle {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* Utility classes */
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.2s ease-in-out;
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 2s infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .livespark-widget {
+    font-size: 16px !important; /* Larger text on mobile for better readability */
+  }
+}
+
+@media (max-width: 480px) {
+  /* Adjust positioning on small screens */
+  .livespark-position-bottom-right #livespark-widget-container,
+  .livespark-position-bottom-left #livespark-widget-container {
+    bottom: 10px !important;
+  }
+  
+  .livespark-position-bottom-right #livespark-widget-container {
+    right: 10px !important;
+  }
+  
+  .livespark-position-bottom-left #livespark-widget-container {
+    left: 10px !important;
+  }
+}
+
+/* Accessibility improvements */
+.livespark-widget button:focus,
+.livespark-widget input:focus,
+.livespark-widget textarea:focus {
+  outline: 2px solid var(--livespark-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .livespark-widget {
+    --livespark-border: #000000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .livespark-widget *,
+  .livespark-widget *::before,
+  .livespark-widget *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth scrolling for message list */
+.livespark-widget .scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for webkit browsers */
+.livespark-widget ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.livespark-widget ::-webkit-scrollbar-track {
+  background: var(--livespark-surface);
+}
+
+.livespark-widget ::-webkit-scrollbar-thumb {
+  background: var(--livespark-border);
+  border-radius: 3px;
+}
+
+.livespark-widget ::-webkit-scrollbar-thumb:hover {
+  background: var(--livespark-text-secondary);
+}
