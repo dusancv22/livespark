@@ -200,4 +200,4 @@ MIT. See [LICENSE](LICENSE). The WordPress plugin in `wordpress-plugin/livespark
 
 ---
 
-Built by Dusan Cvetković. I build websites and small apps for businesses. [Upwork profile](https://www.upwork.com/freelancers/~0179899f9004c4dd00)
+Built by Dusan Cvetković. I build websites and small apps for businesses. See more at [dusancv.com](https://dusancv.com).
